@@ -214,99 +214,85 @@ python main.py --help
 | `data/processed/threat_enriched_findings.json` | Findings enriched with AbuseIPDB results where available |
 | `output/report.txt` and `output/report.json` | Final prioritized reports |
 
+
 ## Screenshots & Execution Evidence
 
-The following screenshots demonstrate the execution of the pipeline,
-Volatility artifact extraction, evidence processing, behavioral correlation,
-threat intelligence enrichment, and final report generation.
+The following screenshots demonstrate the complete execution workflow, from memory dump input and Volatility artifact extraction to behavioral correlation, MITRE ATT&CK mapping, threat intelligence enrichment, and final report generation.
 
 ### 1. Pipeline Execution
 
-The memory dump is supplied through the command-line interface.
-The pipeline automatically executes the configured analysis stages.
+The investigator supplies a Windows memory dump through the CLI. The pipeline then executes the configured forensic analysis stages.
 
-![CLI Execution](screenshots/01-cli-command.png)
+![CLI Execution](docs/screenshots/01-cli-command.png)
 
 ### 2. Project Structure
 
-The project follows a modular Python architecture, separating artifact
-extraction, parsing, correlation, behavior detection, threat enrichment,
-and report generation.
+The project follows a modular Python architecture, with separate modules for extraction, parsing, correlation, detection, enrichment, and reporting.
 
-![Project Structure - Explorer](screenshots/02-project-structure-explorer.png)
+![Project Structure](docs/screenshots/02-project-structure.png)
 
-![Project Structure - Files](screenshots/03-project-structure-files.png)
+![Project Structure - Files](docs/screenshots/03-project-structure.png)
 
 ### 3. Raw Volatility Outputs
 
-Volatility 3 extracts forensic artifacts from the Windows memory dump
-using the configured plugins.
+Volatility 3 extracts four categories of forensic artifacts from the memory dump.
 
 **Command-line artifacts:**
 
-![Raw Command Line Output](screenshots/04-raw-cmdline.png)
+![Raw Command Line](docs/screenshots/04-raw-cmdline.png)
 
-**Process artifacts:**
+**Process information:**
 
-![Raw Process Output](screenshots/05-raw-pslist.png)
+![Raw Process List](docs/screenshots/05-raw-pslist.png)
 
-**Network artifacts:**
+**Network connections:**
 
-![Raw Network Output](screenshots/06-raw-netscan.png)
+![Raw Network Scan](docs/screenshots/06-raw-netscan.png)
 
-**Process tree artifacts:**
+**Process hierarchy:**
 
-![Raw Process Tree](screenshots/07-raw-pstree.png)
+![Raw Process Tree](docs/screenshots/07-raw-pstree.png)
 
 ### 4. Processed and Correlated Evidence
 
-Raw plugin outputs are converted into structured JSON records.
-The correlation engine associates process information, parent-child
-relationships, command-line details, and network connections using PID
-and PPID.
+Raw Volatility output is parsed into structured JSON. The correlation engine associates process identity, parent-child relationships, command-line information, and network connections using PID and PPID.
 
-![Process and Parent-Child Data](screenshots/08-process-pslist-pstree.png)
+![Process and Parent-Child Correlation](docs/screenshots/07-process-pslist_pstree.png)
 
-![Command Line and Network Correlation](screenshots/09-process-cmdline-netscan.png)
+![Command Line and Network Correlation](docs/screenshots/08-process-cmdline_netscan.png)
 
 ### 5. Behavioral Detection and Correlation
 
-The behavior detector evaluates seven behavioral parameters against
-the correlated forensic evidence. Findings include supporting notes
-and matched indicators.
+The behavior detector evaluates seven behavioral parameters against correlated forensic evidence. Each finding includes detected behaviors, supporting notes, and matched indicators.
 
-![Behavioral Correlation](screenshots/10-process-behavioural-correlation.png)
+![Behavioral Detection and Correlation](docs/screenshots/09-process-behavioural_correlation.png)
 
 ### 6. Threat Intelligence Enrichment
 
-External IP indicators are checked against AbuseIPDB. The returned
-reputation information is associated with the relevant findings.
+Public external IP addresses identified from network artifacts are checked against AbuseIPDB. Reputation information is associated with the corresponding findings.
 
-![Threat Intelligence Enrichment](screenshots/11-process-threat-intel.png)
+![Threat Intelligence Enrichment](docs/screenshots/10-process-threat_intel.png)
 
 ### 7. MITRE ATT&CK Mapping
 
-Detected behavioral labels are mapped to ATT&CK technique IDs.
-Technique names, tactics, and references are retrieved from the
-local MITRE ATT&CK Enterprise STIX dataset.
+Detected behavioral labels are mapped to MITRE ATT&CK technique IDs. The technique metadata is retrieved from the locally stored official Enterprise ATT&CK STIX dataset.
 
-![MITRE ATT&CK Mapping](screenshots/12-process-mitre-mapping.png)
+![MITRE ATT&CK Mapping](docs/screenshots/11-process-mitre_mapping.png)
 
-### 8. Final Reports
+### 8. Final Forensic Reports
 
-The pipeline generates two reports:
+The pipeline generates two output formats:
 
-- **report.txt:** Human-readable findings grouped by priority.
-- **report.json:** Structured findings containing forensic evidence,
-  behavioral indicators, MITRE mappings, and threat intelligence results.
+- **TXT Report:** Human-readable findings grouped by HIGH INTEREST, SUSPICIOUS, and REVIEW.
+- **JSON Report:** Structured findings containing process evidence, behavioral indicators, MITRE mappings, and threat intelligence results.
 
-**Text Report:**
+**Final TXT Report:**
 
-![Final TXT Report](screenshots/13-report-txt.png)
+![Final TXT Report](docs/screenshots/12-report_txt.png)
 
-**JSON Report:**
+**Final JSON Report:**
 
-![Final JSON Report](screenshots/14-report-json.png)
+![Final JSON Report](docs/screenshots/13-report_json.png)
 
 ## Test data and validation
 
