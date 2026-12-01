@@ -149,58 +149,6 @@ The sample report included an AbuseIPDB result with an abuse score of `0`, illus
     └── report.json
 ```
 
-## Requirements and setup
-
-- Windows host and a Windows memory image supported by the selected Volatility plugins
-- Python 3
-- Volatility 3 (the development environment shown in the project used version `2.27.0`)
-- MITRE ATT&CK Enterprise STIX JSON file
-- AbuseIPDB API key for IP enrichment (optional for local extraction and behavior detection)
-
-```powershell
-# Clone and enter the repository
-git clone <YOUR_REPOSITORY_URL>
-cd <REPOSITORY_FOLDER>
-
-# Create and activate a virtual environment
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-
-# Install dependencies
-python -m pip install -r requirements.txt
-```
-
-Then:
-
-1. Install/download Volatility 3 and update `vol_path` in `modules/volatility_runner.py` to your local `vol.py` path.
-2. Place the Enterprise ATT&CK STIX file at `data/mitre/enterprise-attack.json`.
-3. Create a local `.env` file in the repository root:
-
-   ```dotenv
-   ABUSEIPDB_API_KEY=your_api_key_here
-   ABUSEIPDB_MAX_AGE_DAYS=365
-   ```
-
-4. Place an authorized Windows memory image in `mem_dumps/`, or provide its absolute path.
-
-## Run
-
-Run commands from the repository root.
-
-```powershell
-# Broad mode
-python main.py --memory "mem_dumps\Challenge.raw" --mode broad
-
-# Strict mode (default)
-python main.py --memory "mem_dumps\Challenge.raw" --mode strict
-
-# Reuse existing files in data/raw without running Volatility again
-python main.py --memory "mem_dumps\Challenge.raw" --skip-volatility --mode broad
-
-# Show available CLI options
-python main.py --help
-```
-
 ## Main output files
 
 | File | Purpose |
